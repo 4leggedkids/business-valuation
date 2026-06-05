@@ -9,7 +9,7 @@ export default function QuestionCard({ question, value, onChange }) {
           {question.label}
         </label>
       )}
-      {question.helpText && question.type !== 'contact' && (
+      {question.helpText && (
         <p className="text-sm text-gray-500 mb-3">{question.helpText}</p>
       )}
 
