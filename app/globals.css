@@ -33,3 +33,43 @@ body {
     text-wrap: balance;
   }
 }
+
+@media print {
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12px;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  /* Ensure brand colors print correctly */
+  .bg-primary {
+    background-color: #fcd842 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bg-teal {
+    background-color: #2b9d83 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bg-coral {
+    background-color: #e66e51 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bg-brand-gray {
+    background-color: #e5e4e3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
