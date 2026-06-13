@@ -1,0 +1,29 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 3 of 7
+      - heading "Cost of Delivering Your Services" [level=2] [ref=e85]
+      - paragraph [ref=e10]: These are your labor and operational costs — the staffing required to run your facility. Do NOT include your own pay here.
+      - generic [ref=e11]:
+        - generic [ref=e86]:
+          - generic [ref=e87]: What did you pay in total labor costs last year?
+          - paragraph [ref=e88]: All wages for kennel attendants, yard supervisors, and front desk or administrative staff. For boarding and daycare, all staff labor — including admin — is captured here as part of your cost structure. Do not include your own pay.
+          - generic [ref=e89]:
+            - generic [ref=e90]: $
+            - spinbutton [ref=e91]
+        - generic [ref=e92]:
+          - generic [ref=e93]: What did you spend on direct supplies and materials?
+          - paragraph [ref=e94]: Grooming supplies, boarding food and bedding, training treats and equipment, retail inventory cost, etc.
+          - generic [ref=e95]:
+            - generic [ref=e96]: $
+            - spinbutton [ref=e97]
+        - generic [ref=e98]:
+          - generic [ref=e99]: Any other direct costs of delivering your services?
+          - paragraph [ref=e100]: Credit card processing fees, platform fees (Rover, Wag), software tied directly to service delivery. Enter 0 if none.
+          - generic [ref=e101]:
+            - generic [ref=e102]: $
+            - spinbutton [ref=e103]
+      - generic [ref=e41]:
+        - button "Back" [ref=e84] [cursor=pointer]
+        - button "Next" [active] [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

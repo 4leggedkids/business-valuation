@@ -1,0 +1,45 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 6 of 7
+      - heading "Your Business Strength" [level=2] [ref=e179]
+      - paragraph [ref=e10]: These factors directly impact your valuation multiple — they tell a buyer how easy the business is to run and grow without you.
+      - generic [ref=e11]:
+        - generic [ref=e180]:
+          - generic [ref=e181]: Do you have documented systems and standard operating procedures (SOPs)?
+          - generic [ref=e182]:
+            - button "Yes — fully documented Written processes for all key operations" [ref=e183] [cursor=pointer]:
+              - generic [ref=e184]: Yes — fully documented
+              - generic [ref=e185]: Written processes for all key operations
+            - button "Partially — some things written down Some documentation exists" [active] [ref=e186] [cursor=pointer]:
+              - generic [ref=e187]: Partially — some things written down
+              - generic [ref=e188]: Some documentation exists
+            - button "No — mostly in my head No formal documentation" [ref=e189] [cursor=pointer]:
+              - generic [ref=e190]: No — mostly in my head
+              - generic [ref=e191]: No formal documentation
+        - generic [ref=e192]:
+          - generic [ref=e193]: What is your online reputation?
+          - paragraph [ref=e194]: Use your Google, Facebook, or primary review platform.
+          - generic [ref=e195]:
+            - generic [ref=e196]:
+              - generic [ref=e197]: Average Star Rating
+              - spinbutton [ref=e199]
+            - generic [ref=e200]:
+              - generic [ref=e201]: Number of Reviews
+              - spinbutton [ref=e203]
+        - generic [ref=e204]:
+          - generic [ref=e205]: Which best describes your role in the business?
+          - generic [ref=e206]:
+            - button "I personally deliver most services The business depends on me being there" [ref=e207] [cursor=pointer]:
+              - generic [ref=e208]: I personally deliver most services
+              - generic [ref=e209]: The business depends on me being there
+            - button "I manage staff but still work in it I'm involved daily but have a team" [ref=e210] [cursor=pointer]:
+              - generic [ref=e211]: I manage staff but still work in it
+              - generic [ref=e212]: I'm involved daily but have a team
+            - button "I primarily manage — staff handles delivery I could step back and the business keeps running" [ref=e213] [cursor=pointer]:
+              - generic [ref=e214]: I primarily manage — staff handles delivery
+              - generic [ref=e215]: I could step back and the business keeps running
+      - generic [ref=e41]:
+        - button "Back" [ref=e85] [cursor=pointer]
+        - button "Next" [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

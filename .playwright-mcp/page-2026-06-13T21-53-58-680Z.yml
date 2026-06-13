@@ -1,0 +1,47 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 5 of 7
+      - heading "Owner Add-Backs" [level=2] [ref=e141]
+      - paragraph [ref=e10]: Add-backs are personal or one-time expenses you ran through the business. They're added back to show a buyer what the true cash flow really is. Be honest — buyers and their accountants will verify these.
+      - generic [ref=e11]:
+        - generic [ref=e142]:
+          - generic [ref=e143]: Personal vehicle expenses run through the business
+          - paragraph [ref=e144]: Gas, insurance, payments, or mileage reimbursements for a personal vehicle expensed to the business. Enter 0 if none.
+          - generic [ref=e145]:
+            - generic [ref=e146]: $
+            - spinbutton [ref=e147]
+        - generic [ref=e148]:
+          - generic [ref=e149]: Personal cell phone or internet run through the business
+          - paragraph [ref=e150]: Your personal portion of phone or home internet billed to the business. Enter 0 if none.
+          - generic [ref=e151]:
+            - generic [ref=e152]: $
+            - spinbutton [ref=e153]
+        - generic [ref=e154]:
+          - generic [ref=e155]: Health, dental, or life insurance paid by the business for you
+          - paragraph [ref=e156]: Owner health/dental/vision/life insurance premiums paid by the business. Enter 0 if none.
+          - generic [ref=e157]:
+            - generic [ref=e158]: $
+            - spinbutton [ref=e159]
+        - generic [ref=e160]:
+          - generic [ref=e161]: Personal travel or entertainment expensed to the business
+          - paragraph [ref=e162]: Vacations, meals, or entertainment that were business-expensed but are personal in nature. Enter 0 if none.
+          - generic [ref=e163]:
+            - generic [ref=e164]: $
+            - spinbutton [ref=e165]
+        - generic [ref=e166]:
+          - generic [ref=e167]: Any other personal expenses run through the business
+          - paragraph [ref=e168]: Subscriptions, clothing, home office not used for business, spouse or family member payroll, etc. Enter 0 if none.
+          - generic [ref=e169]:
+            - generic [ref=e170]: $
+            - spinbutton [ref=e171]
+        - generic [ref=e172]:
+          - generic [ref=e173]: One-time or non-recurring expenses last year
+          - paragraph [ref=e174]: Major equipment purchase, legal settlement, renovation, or any expense that won't repeat. A buyer would add this back since it won't affect future cash flow. Enter 0 if none.
+          - generic [ref=e175]:
+            - generic [ref=e176]: $
+            - spinbutton [ref=e177]
+      - generic [ref=e41]:
+        - button "Back" [ref=e84] [cursor=pointer]
+        - button "Next" [active] [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

@@ -1,0 +1,74 @@
+- main [ref=e2]:
+  - navigation [ref=e3]:
+    - img "PetBiz University" [ref=e5]
+  - generic [ref=e7]:
+    - paragraph [ref=e8]: Free Tool for Pet Business Owners
+    - heading "What Is Your Pet Business Worth?" [level=1] [ref=e9]
+    - paragraph [ref=e10]: Get a personalized valuation estimate in under 10 minutes — no accountant required. Understand your SDE or EBITDA, your multiple range, and exactly what to fix before you sell.
+    - link "Get Your Free Valuation →" [ref=e11] [cursor=pointer]:
+      - /url: /valuation
+    - paragraph [ref=e12]: Takes about 8–10 minutes · No cost · No obligation
+  - generic [ref=e14]:
+    - heading "Built for Every Type of Pet Business" [level=2] [ref=e15]
+    - paragraph [ref=e16]: From solo dog walkers to seven-figure boarding facilities — the tool adapts to your model.
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e19]: 🐾
+        - text: Dog Walking & Pet Sitting
+      - generic [ref=e20]:
+        - generic [ref=e21]: ✂️
+        - text: Dog Grooming
+      - generic [ref=e22]:
+        - generic [ref=e23]: 🏠
+        - text: Boarding & Daycare
+      - generic [ref=e24]:
+        - generic [ref=e25]: 🎓
+        - text: Dog Training
+      - generic [ref=e26]:
+        - generic [ref=e27]: 🛍️
+        - text: Pet Retail
+      - generic [ref=e28]:
+        - generic [ref=e29]: ⭐
+        - text: Multi-Service
+  - generic [ref=e31]:
+    - heading "How It Works" [level=2] [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]: "1"
+        - paragraph [ref=e36]: Answer 26 questions about your business, revenue, and expenses
+      - generic [ref=e37]:
+        - generic [ref=e38]: "2"
+        - paragraph [ref=e39]: Enter your contact info to receive your personalized report
+      - generic [ref=e40]:
+        - generic [ref=e41]: "3"
+        - paragraph [ref=e42]: See your SDE or EBITDA, valuation range, and improvement tips
+  - generic [ref=e44]:
+    - heading "What You'll Receive" [level=2] [ref=e45]
+    - generic [ref=e46]:
+      - generic [ref=e47]:
+        - paragraph [ref=e48]: SDE or EBITDA Estimate
+        - paragraph [ref=e49]: The earnings metric buyers actually use — calculated from your real numbers.
+      - generic [ref=e50]:
+        - paragraph [ref=e51]: Valuation Range
+        - paragraph [ref=e52]: Low, likely, and high estimates based on 2025 pet industry transaction data.
+      - generic [ref=e53]:
+        - paragraph [ref=e54]: Add-Back Breakdown
+        - paragraph [ref=e55]: See exactly which personal expenses boost your value and how to document them.
+      - generic [ref=e56]:
+        - paragraph [ref=e57]: Business Scorecard
+        - paragraph [ref=e58]: 5-category score across Revenue Quality, Profitability, Transferability, Operations, and Market Presence.
+      - generic [ref=e59]:
+        - paragraph [ref=e60]: Improvement Roadmap
+        - paragraph [ref=e61]: Specific, ranked actions you can take to increase your multiple before going to market.
+      - generic [ref=e62]:
+        - paragraph [ref=e63]: Industry Context
+        - paragraph [ref=e64]: Understand how your business compares to current pet industry sale multiples.
+  - generic [ref=e66]:
+    - paragraph [ref=e67]: Your exit starts today.
+    - paragraph [ref=e68]: Most pet business owners have no idea what their business is worth until it's time to sell. Get ahead of it now.
+    - link "Start Your Free Valuation →" [ref=e69] [cursor=pointer]:
+      - /url: /valuation
+  - paragraph [ref=e71]:
+    - text: © 2026 PetBiz University · value.petbizu.com ·
+    - link "petbizu.com" [ref=e72] [cursor=pointer]:
+      - /url: https://petbizu.com

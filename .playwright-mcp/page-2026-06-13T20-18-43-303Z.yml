@@ -1,0 +1,29 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 3 of 7
+      - heading "Cost of Delivering Your Services" [level=2] [ref=e86]
+      - paragraph [ref=e10]: These are your direct costs — what it costs you to deliver each service. Do NOT include your own pay here.
+      - generic [ref=e11]:
+        - generic [ref=e87]:
+          - generic [ref=e88]: What did you pay in direct labor costs last year?
+          - paragraph [ref=e89]: Wages and payments to employees and contractors who deliver services. Do not include your own salary or draws.
+          - generic [ref=e90]:
+            - generic [ref=e91]: $
+            - spinbutton [ref=e92]
+        - generic [ref=e93]:
+          - generic [ref=e94]: What did you spend on direct supplies and materials?
+          - paragraph [ref=e95]: Grooming supplies, boarding food and bedding, training treats and equipment, retail inventory cost, etc.
+          - generic [ref=e96]:
+            - generic [ref=e97]: $
+            - spinbutton [ref=e98]
+        - generic [ref=e99]:
+          - generic [ref=e100]: Any other direct costs of delivering your services?
+          - paragraph [ref=e101]: Credit card processing fees, platform fees (Rover, Wag), software tied directly to service delivery. Enter 0 if none.
+          - generic [ref=e102]:
+            - generic [ref=e103]: $
+            - spinbutton [ref=e104]
+      - generic [ref=e41]:
+        - button "Back" [ref=e85] [cursor=pointer]
+        - button "Next" [active] [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

@@ -29,8 +29,12 @@ export default function ImprovementTips({ tips }) {
               <p className="text-xs text-teal uppercase tracking-wide font-bold mb-1">
                 {tip.category}
               </p>
-              <p className="font-heading font-bold text-secondary mb-1">{tip.title}</p>
-              <p className="text-gray-600 text-sm">{tip.description}</p>
+              <p className="font-heading font-bold text-secondary mb-3">{tip.title}</p>
+              <div className="space-y-3">
+                {tip.description.split('\n\n').map((para, pi) => (
+                  <p key={pi} className="text-gray-600 text-sm leading-relaxed">{para}</p>
+                ))}
+              </div>
             </div>
           ))}
         </div>

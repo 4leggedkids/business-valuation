@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 7 of 7
+      - heading "Get Your Valuation Report" [level=2] [ref=e216]
+      - paragraph [ref=e10]: Enter your details below to receive your personalized valuation report. We'll never share your information.
+      - generic [ref=e218]:
+        - generic [ref=e219]:
+          - generic [ref=e220]: First Name*
+          - textbox "Jane" [ref=e221]: Sarah
+        - generic [ref=e222]:
+          - generic [ref=e223]: Last Name*
+          - textbox "Smith" [ref=e224]: Thompson
+        - generic [ref=e225]:
+          - generic [ref=e226]: Email Address*
+          - textbox "jane@mypetbusiness.com" [ref=e227]: sarah@happytailsboarding.com
+        - generic [ref=e228]:
+          - generic [ref=e229]: Phone Number*
+          - textbox "(555) 123-4567" [ref=e230]: "5125551234"
+        - generic [ref=e231]:
+          - generic [ref=e232]: Business Name*
+          - textbox "Happy Paws Pet Care" [ref=e233]: Happy Tails Boarding & Daycare
+        - generic [ref=e234]:
+          - generic [ref=e235]: City*
+          - textbox "Austin" [ref=e236]
+        - generic [ref=e237]:
+          - generic [ref=e238]: State*
+          - textbox "TX" [ref=e239]
+        - generic [ref=e240]:
+          - generic [ref=e241]: ZIP Code*
+          - textbox "78701" [ref=e242]
+      - generic [ref=e41]:
+        - button "Back" [ref=e85] [cursor=pointer]
+        - button "Calculating…" [disabled] [ref=e244]
+  - alert [ref=e43]

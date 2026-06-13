@@ -1,0 +1,35 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 7 of 7
+      - heading "Get Your Valuation Report" [level=2] [ref=e215]
+      - paragraph [ref=e10]: Enter your details below to receive your personalized valuation report. We'll never share your information.
+      - generic [ref=e217]:
+        - generic [ref=e218]:
+          - generic [ref=e219]: First Name*
+          - textbox "Jane" [ref=e220]
+        - generic [ref=e221]:
+          - generic [ref=e222]: Last Name*
+          - textbox "Smith" [ref=e223]
+        - generic [ref=e224]:
+          - generic [ref=e225]: Email Address*
+          - textbox "jane@mypetbusiness.com" [ref=e226]
+        - generic [ref=e227]:
+          - generic [ref=e228]: Phone Number*
+          - textbox "(555) 123-4567" [ref=e229]
+        - generic [ref=e230]:
+          - generic [ref=e231]: Business Name*
+          - textbox "Happy Paws Pet Care" [ref=e232]
+        - generic [ref=e233]:
+          - generic [ref=e234]: City*
+          - textbox "Austin" [ref=e235]
+        - generic [ref=e236]:
+          - generic [ref=e237]: State*
+          - textbox "TX" [ref=e238]
+        - generic [ref=e239]:
+          - generic [ref=e240]: ZIP Code*
+          - textbox "78701" [ref=e241]
+      - generic [ref=e41]:
+        - button "Back" [ref=e84] [cursor=pointer]
+        - button "Get My Valuation" [active] [ref=e242] [cursor=pointer]
+  - alert [ref=e43]

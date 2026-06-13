@@ -6,6 +6,7 @@ import Image from 'next/image'
 import ResultsCard from '@/components/ResultsCard'
 import ScoreCard from '@/components/ScoreCard'
 import ImprovementTips from '@/components/ImprovementTips'
+import ImprovementRoadmap from '@/components/ImprovementRoadmap'
 import Disclaimer from '@/components/Disclaimer'
 import { BUSINESS_TYPES } from '@/lib/businessTypes'
 
@@ -40,7 +41,7 @@ export default function ResultsPage() {
     )
   }
 
-  const { answers, valuationResult, scores, tips } = data
+  const { answers, valuationResult, scores, tips, roadmap } = data
   const businessTypeData = BUSINESS_TYPES[answers.businessType]
 
   return (
@@ -76,7 +77,11 @@ export default function ResultsPage() {
         </p>
 
         {/* Valuation range */}
-        <ResultsCard valuationResult={valuationResult} businessTypeData={businessTypeData} />
+        <ResultsCard
+          valuationResult={valuationResult}
+          businessTypeData={businessTypeData}
+          businessType={answers.businessType}
+        />
 
         {/* Add-back breakdown */}
         {valuationResult.addBackBreakdown?.length > 0 && (
@@ -108,6 +113,9 @@ export default function ResultsPage() {
 
         {/* Improvement tips */}
         <ImprovementTips tips={tips} />
+
+        {/* Action roadmap */}
+        {roadmap && <ImprovementRoadmap roadmap={roadmap} />}
 
         {/* CTA */}
         <div className="bg-primary rounded-xl p-6 mb-8 text-center print:hidden">

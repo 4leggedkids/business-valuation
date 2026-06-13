@@ -1,0 +1,23 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 3 of 7
+      - heading "Cost of Delivering Your Services" [level=2] [ref=e75]
+      - paragraph [ref=e10]: These are your direct costs — what it costs you to deliver each service. Do NOT include your own pay here.
+      - generic [ref=e11]:
+        - generic [ref=e76]:
+          - generic [ref=e77]: What did you spend on direct supplies and materials?
+          - paragraph [ref=e78]: Grooming supplies, boarding food and bedding, training treats and equipment, retail inventory cost, etc.
+          - generic [ref=e79]:
+            - generic [ref=e80]: $
+            - spinbutton [ref=e81]
+        - generic [ref=e82]:
+          - generic [ref=e83]: Any other direct costs of delivering your services?
+          - paragraph [ref=e84]: Credit card processing fees, platform fees (Rover, Wag), software tied directly to service delivery. Enter 0 if none.
+          - generic [ref=e85]:
+            - generic [ref=e86]: $
+            - spinbutton [ref=e87]
+      - generic [ref=e41]:
+        - button "Back" [ref=e74] [cursor=pointer]
+        - button "Next" [active] [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

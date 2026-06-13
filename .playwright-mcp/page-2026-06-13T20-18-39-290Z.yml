@@ -1,0 +1,40 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 2 of 7
+      - heading "Your Revenue" [level=2] [ref=e55]
+      - paragraph [ref=e10]: Use your last 12 months of actual revenue. If your books aren't finalized, use your best estimate.
+      - generic [ref=e11]:
+        - generic [ref=e56]:
+          - generic [ref=e57]: What was your total gross revenue for the last 12 months?
+          - paragraph [ref=e58]: Total money collected before any expenses. Include all service income, retail sales, and tips.
+          - generic [ref=e59]:
+            - generic [ref=e60]: $
+            - spinbutton [ref=e61]: "450000"
+        - generic [ref=e62]:
+          - generic [ref=e63]: How has your revenue trended over the last 2 years?
+          - generic [ref=e64]:
+            - button "Growing 10% or more per year" [ref=e65] [cursor=pointer]:
+              - generic [ref=e66]: Growing 10% or more per year
+            - button "Growing slightly (under 10%)" [ref=e67] [cursor=pointer]:
+              - generic [ref=e68]: Growing slightly (under 10%)
+            - button "Flat — roughly the same each year" [ref=e69] [cursor=pointer]:
+              - generic [ref=e70]: Flat — roughly the same each year
+            - button "Declining" [ref=e71] [cursor=pointer]:
+              - generic [ref=e72]: Declining
+        - generic [ref=e73]:
+          - generic [ref=e74]: What percentage of your revenue comes from recurring clients?
+          - paragraph [ref=e75]: Clients who book regularly — weekly, monthly, or on a set schedule. Estimate is fine.
+          - generic [ref=e76]:
+            - generic [ref=e77]: "%"
+            - spinbutton [ref=e78]: "65"
+        - generic [ref=e79]:
+          - generic [ref=e80]: Do you offer memberships, service packages, subscriptions, or service contracts?
+          - paragraph [ref=e81]: Any recurring revenue model where clients commit in advance.
+          - generic [ref=e82]:
+            - button "Yes" [active] [ref=e83] [cursor=pointer]
+            - button "No" [ref=e84] [cursor=pointer]
+      - generic [ref=e41]:
+        - button "Back" [ref=e85] [cursor=pointer]
+        - button "Next" [ref=e42] [cursor=pointer]
+  - alert [ref=e43]

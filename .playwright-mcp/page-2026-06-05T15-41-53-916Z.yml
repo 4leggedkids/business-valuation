@@ -1,0 +1,43 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e8]: Step 1 of 7
+      - heading "Tell Us About Your Business" [level=2] [ref=e9]
+      - paragraph [ref=e10]: This helps us apply the right valuation benchmarks for your specific type of pet business.
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: What type of pet business do you operate?
+          - combobox [active] [ref=e14]:
+            - option "Select an option…" [selected]
+            - option "Solo Dog Walker / Pet Sitter"
+            - option "Staffed In-Home Dog Walking / Pet Sitting"
+            - option "Dog Grooming — Shop"
+            - option "Dog Grooming — Mobile"
+            - option "Dog Training"
+            - option "Dog Boarding & Daycare"
+            - option "Pet Retail"
+            - option "Combination / Multi-Service"
+        - generic [ref=e15]:
+          - generic [ref=e16]: How many years has your business been operating?
+          - spinbutton [ref=e18]
+        - generic [ref=e19]:
+          - generic [ref=e20]: How many people work in your business?
+          - paragraph [ref=e21]: Enter 0 if none for any category.
+          - generic [ref=e22]:
+            - generic [ref=e23]:
+              - generic [ref=e24]: Full-Time Employees
+              - spinbutton [ref=e26]
+            - generic [ref=e27]:
+              - generic [ref=e28]: Part-Time Employees
+              - spinbutton [ref=e30]
+            - generic [ref=e31]:
+              - generic [ref=e32]: Independent Contractors
+              - spinbutton [ref=e34]
+        - generic [ref=e35]:
+          - generic [ref=e36]: Do you operate from a physical location?
+          - paragraph [ref=e37]: A facility, shop, salon, or storefront — not a home office.
+          - generic [ref=e38]:
+            - button "Yes" [ref=e39] [cursor=pointer]
+            - button "No" [ref=e40] [cursor=pointer]
+      - button "Next" [ref=e42] [cursor=pointer]
+  - alert [ref=e43]
