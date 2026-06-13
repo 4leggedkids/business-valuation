@@ -8,6 +8,7 @@ import { BUSINESS_TYPES, resolveMetric } from '@/lib/businessTypes'
 import { calculateValuation } from '@/lib/valuation'
 import { calculateScores } from '@/lib/scoring'
 import { getImprovementTips } from '@/lib/improvementTips'
+import { generateRoadmap } from '@/lib/roadmap'
 
 // Returns a safe empty default for each question type so inputs are always controlled.
 function getDefaultValue(question) {
@@ -85,9 +86,18 @@ export default function StepForm() {
     if (showError) setShowError(false)
   }
 
-  // Validates all questions on the current step before advancing.
+  // Returns true if a question's dependsOn condition is met (or it has no dependency).
+  function shouldShowQuestion(question) {
+    if (question.hideFor?.includes(answers.businessType)) return false
+    if (!question.dependsOn) return true
+    const { questionId, value } = question.dependsOn
+    return answers[questionId] === value
+  }
+
+  // Validates all visible questions on the current step before advancing.
   function validateCurrentStep() {
     for (const question of step.questions) {
+      if (!shouldShowQuestion(question)) continue
       const value = getAnswerForQuestion(question)
       if (!isQuestionAnswered(question, value)) {
         return false
@@ -120,17 +130,30 @@ export default function StepForm() {
     setShowError(false)
 
     try {
-      const businessTypeData = BUSINESS_TYPES[answers.businessType]
-      const resolvedMetric = resolveMetric(businessTypeData, answers)
-      const valuationResult = calculateValuation(answers, businessTypeData, resolvedMetric)
-      const scores = calculateScores(answers, valuationResult)
-      const tips = getImprovementTips(scores, answers, businessTypeData)
+      // Flatten nested sub-field objects (multi-number, dual-number, contact)
+      // so calc functions can read answers.fullTimeEmployees, answers.onlineRating, etc.
+      const flatAnswers = {}
+      for (const [key, val] of Object.entries(answers)) {
+        if (val !== null && typeof val === 'object' && !Array.isArray(val)) {
+          Object.assign(flatAnswers, val)
+        } else {
+          flatAnswers[key] = val
+        }
+      }
+
+      const businessTypeData = BUSINESS_TYPES[flatAnswers.businessType]
+      const resolvedMetric = resolveMetric(businessTypeData, flatAnswers)
+      const valuationResult = calculateValuation(flatAnswers, businessTypeData, resolvedMetric)
+      const scores = calculateScores(flatAnswers, valuationResult)
+      const tips = getImprovementTips(scores, flatAnswers, businessTypeData)
+      const roadmap = generateRoadmap(scores, flatAnswers, businessTypeData)
 
       const payload = {
-        answers,
+        answers: flatAnswers,
         valuationResult,
         scores,
         tips,
+        roadmap,
       }
 
       // Fire-and-forget POST; don't block navigation on a network error
@@ -173,18 +196,25 @@ export default function StepForm() {
       <h2 className="font-heading font-bold text-2xl text-secondary mb-2">
         {step.title}
       </h2>
-      <p className="text-gray-500 text-sm mb-8">{step.subtitle}</p>
+      <p className="text-gray-500 text-sm mb-8">
+        {step.subtitleVariants?.[answers.businessType] ?? step.subtitle}
+      </p>
 
       {/* Questions */}
       <div>
-        {step.questions.map((question) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            value={getAnswerForQuestion(question)}
-            onChange={(val) => setAnswer(question.id, val)}
-          />
-        ))}
+        {step.questions.filter(shouldShowQuestion).map((question) => {
+          const resolved = answers.businessType && question.variants?.[answers.businessType]
+            ? { ...question, ...question.variants[answers.businessType] }
+            : question
+          return (
+            <QuestionCard
+              key={question.id}
+              question={resolved}
+              value={getAnswerForQuestion(question)}
+              onChange={(val) => setAnswer(question.id, val)}
+            />
+          )
+        })}
       </div>
 
       {/* Inline validation error */}
