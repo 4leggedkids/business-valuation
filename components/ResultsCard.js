@@ -4,7 +4,7 @@ const fmt = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-export default function ResultsCard({ valuationResult, businessTypeData }) {
+export default function ResultsCard({ valuationResult, businessTypeData, businessType }) {
   const {
     metricUsed,
     earnings,
@@ -28,14 +28,30 @@ export default function ResultsCard({ valuationResult, businessTypeData }) {
     )
   }
 
+  // combination has per-metric variants; all others use metricExplainer directly
+  const metricExplainer =
+    businessTypeData?.metricExplainerByMetric?.[metricUsed] ??
+    businessTypeData?.metricExplainer
+
   return (
     <div className="mb-8">
       <h2 className="font-accent text-4xl text-secondary mb-2">Your Business Valuation</h2>
-      <p className="text-gray-500 text-sm mb-6">
+      <p className="text-gray-500 text-sm mb-4">
         Based on your {metricUsed} of{' '}
         <span className="font-bold text-secondary">{fmt.format(earnings)}</span>
       </p>
 
+      {/* Metric explainer callout */}
+      {metricExplainer && (
+        <div className="border-l-4 border-teal pl-4 mb-6 bg-teal/5 rounded-r-lg py-3 pr-3">
+          <p className="text-xs font-heading font-bold text-teal uppercase tracking-wide mb-1">
+            About {metricUsed}
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">{metricExplainer}</p>
+        </div>
+      )}
+
+      {/* Valuation range cards */}
       <div className="grid grid-cols-3 gap-3 mb-4">
         <div className="bg-brand-gray rounded-xl p-4 text-center">
           <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Low</p>
@@ -51,10 +67,71 @@ export default function ResultsCard({ valuationResult, businessTypeData }) {
         </div>
       </div>
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-400 text-center mb-6">
         Using a {multipleRange.low}x – {multipleRange.mid}x – {multipleRange.high}x {metricUsed} multiple
         {businessTypeData && ` (${businessTypeData.label})`}
       </p>
+
+      {/* Solo walker / pet sitter: structural note replaces buyer notes */}
+      {businessTypeData?.structuralNote && (
+        <div className="mt-2">
+          <h3 className="font-heading font-bold text-lg text-secondary mb-3">
+            How This Business Typically Sells
+          </h3>
+          <div className="space-y-3">
+            {businessTypeData.structuralNote.split('\n\n').map((para, i) => (
+              <p key={i} className="text-sm text-gray-600 leading-relaxed">{para}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* All other types: buyer notes per price tier */}
+      {!businessTypeData?.structuralNote && businessTypeData?.buyerNotes && (
+        <div className="mt-2">
+          <h3 className="font-heading font-bold text-lg text-secondary mb-4">
+            Who Buys at Each Price?
+          </h3>
+          <div className="space-y-3">
+            {[
+              { key: 'low', label: 'Low', value: valuationLow },
+              { key: 'likely', label: 'Likely', value: valuationMid },
+              { key: 'high', label: 'High', value: valuationHigh },
+            ].map(({ key, label, value }) =>
+              businessTypeData.buyerNotes[key] ? (
+                <div key={key} className="bg-brand-gray rounded-xl p-4">
+                  <p className="text-xs font-heading font-bold text-gray-500 uppercase tracking-wide mb-1">
+                    {label} — {fmt.format(value)}
+                  </p>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    {businessTypeData.buyerNotes[key]}
+                  </p>
+                </div>
+              ) : null
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* SBA lending note */}
+      {businessTypeData?.sbaNote && (
+        <div className="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <p className="text-xs font-heading font-bold text-amber-700 uppercase tracking-wide mb-1">
+            SBA Lending
+          </p>
+          <p className="text-sm text-amber-900 leading-relaxed">{businessTypeData.sbaNote}</p>
+        </div>
+      )}
+
+      {/* PE note */}
+      {businessTypeData?.peNote && (
+        <div className="mt-4 bg-teal/10 border border-teal/30 rounded-xl p-4">
+          <p className="text-xs font-heading font-bold text-teal uppercase tracking-wide mb-1">
+            Private Equity
+          </p>
+          <p className="text-sm text-gray-600 leading-relaxed">{businessTypeData.peNote}</p>
+        </div>
+      )}
     </div>
   )
 }
