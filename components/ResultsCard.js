@@ -51,26 +51,30 @@ export default function ResultsCard({ valuationResult, businessTypeData, busines
         </div>
       )}
 
-      {/* Valuation range cards */}
-      <div className="grid grid-cols-3 gap-3 mb-4">
-        <div className="bg-brand-gray rounded-xl p-4 text-center">
-          <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Low</p>
-          <p className="font-heading font-bold text-xl text-secondary">{fmt.format(valuationLow)}</p>
-        </div>
-        <div className="bg-primary rounded-xl p-4 text-center shadow-md scale-105">
-          <p className="text-xs text-black/60 uppercase tracking-wide mb-1">Likely</p>
-          <p className="font-heading font-bold text-2xl text-secondary">{fmt.format(valuationMid)}</p>
-        </div>
-        <div className="bg-brand-gray rounded-xl p-4 text-center">
-          <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">High</p>
-          <p className="font-heading font-bold text-xl text-secondary">{fmt.format(valuationHigh)}</p>
-        </div>
-      </div>
+      {/* Valuation range cards — hidden for solopreneur (structuralNote replaces them) */}
+      {!businessTypeData?.structuralNote && (
+        <>
+          <div className="grid grid-cols-3 gap-3 mb-4">
+            <div className="bg-brand-gray rounded-xl p-4 text-center">
+              <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Low</p>
+              <p className="font-heading font-bold text-xl text-secondary">{fmt.format(valuationLow)}</p>
+            </div>
+            <div className="bg-primary rounded-xl p-4 text-center shadow-md scale-105">
+              <p className="text-xs text-black/60 uppercase tracking-wide mb-1">Likely</p>
+              <p className="font-heading font-bold text-2xl text-secondary">{fmt.format(valuationMid)}</p>
+            </div>
+            <div className="bg-brand-gray rounded-xl p-4 text-center">
+              <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">High</p>
+              <p className="font-heading font-bold text-xl text-secondary">{fmt.format(valuationHigh)}</p>
+            </div>
+          </div>
 
-      <p className="text-xs text-gray-400 text-center mb-6">
-        Using a {multipleRange.low}x – {multipleRange.mid}x – {multipleRange.high}x {metricUsed} multiple
-        {businessTypeData && ` (${businessTypeData.label})`}
-      </p>
+          <p className="text-xs text-gray-400 text-center mb-6">
+            Using a {multipleRange.low}x – {multipleRange.mid}x – {multipleRange.high}x {metricUsed} multiple
+            {businessTypeData && ` (${businessTypeData.label})`}
+          </p>
+        </>
+      )}
 
       {/* Solo walker / pet sitter: structural note replaces buyer notes */}
       {businessTypeData?.structuralNote && (
