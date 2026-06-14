@@ -9,6 +9,64 @@ import ImprovementTips from '@/components/ImprovementTips'
 import ImprovementRoadmap from '@/components/ImprovementRoadmap'
 import Disclaimer from '@/components/Disclaimer'
 import { BUSINESS_TYPES } from '@/lib/businessTypes'
+import { calculateValuation } from '@/lib/valuation'
+import { calculateScores } from '@/lib/scoring'
+import { getImprovementTips } from '@/lib/improvementTips'
+import { generateRoadmap } from '@/lib/roadmap'
+import { resolveMetric } from '@/lib/businessTypes'
+
+// Demo answers used when ?demo=true is in the URL
+const DEMO_ANSWERS = {
+  businessType: 'boarding-daycare',
+  yearsInBusiness: 6,
+  fullTimeEmployees: 3,
+  partTimeEmployees: 2,
+  contractors: 0,
+  hasPhysicalLocation: true,
+  facilityType: 'revenue-generating',
+  annualRevenue: 450000,
+  revenueTrend: 'growing-fast',
+  recurringRevenuePercent: 65,
+  hasMembershipsOrContracts: true,
+  directLaborCosts: 120000,
+  directSupplies: 15000,
+  otherDirectCosts: 5000,
+  ownerPay: 60000,
+  rentFacilityCosts: 24000,
+  businessInsurance: 6000,
+  softwareTools: 3600,
+  marketingAdvertising: 9000,
+  otherOperatingExpenses: 8000,
+  addBackVehicle: 4800,
+  addBackPhoneInternet: 1800,
+  addBackHealthInsurance: 7200,
+  addBackTravelEntertainment: 2400,
+  addBackOtherPersonal: 0,
+  addBackNonRecurring: 5000,
+  hasDocumentedSOPs: 'partially',
+  onlineRating: 4.7,
+  reviewCount: 83,
+  ownerRole: 'executive',
+  firstName: 'Sarah',
+  lastName: 'Thompson',
+  email: 'sarah@happytailsboarding.com',
+  phone: '5125551234',
+  businessName: 'Happy Tails Boarding & Daycare',
+  city: 'Austin',
+  state: 'TX',
+  zip: '78701',
+}
+
+function buildDemoData() {
+  const answers = DEMO_ANSWERS
+  const businessTypeData = BUSINESS_TYPES[answers.businessType]
+  const resolvedMetric = resolveMetric(businessTypeData, answers)
+  const valuationResult = calculateValuation(answers, businessTypeData, resolvedMetric)
+  const scores = calculateScores(answers, valuationResult)
+  const tips = getImprovementTips(scores, answers, businessTypeData)
+  const roadmap = generateRoadmap(scores, answers, businessTypeData)
+  return { answers, valuationResult, scores, tips, roadmap }
+}
 
 const fmt = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -21,6 +79,11 @@ export default function ResultsPage() {
   const [data, setData] = useState(null)
 
   useEffect(() => {
+    const isDemo = new URLSearchParams(window.location.search).get('demo') === 'true'
+    if (isDemo) {
+      setData(buildDemoData())
+      return
+    }
     const raw = sessionStorage.getItem('petbiz_results')
     if (!raw) {
       router.replace('/valuation')
