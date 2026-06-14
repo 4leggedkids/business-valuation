@@ -9,6 +9,7 @@ import ImprovementTips from '@/components/ImprovementTips'
 import ImprovementRoadmap from '@/components/ImprovementRoadmap'
 import Disclaimer from '@/components/Disclaimer'
 import SoloBizPathFork from '@/components/SoloBizPathFork'
+import AnswerSummary from '@/components/AnswerSummary'
 import { BUSINESS_TYPES } from '@/lib/businessTypes'
 import { calculateValuation } from '@/lib/valuation'
 import { calculateScores } from '@/lib/scoring'
@@ -340,6 +341,9 @@ export default function ResultsPage() {
           All figures are based on the last 12 months of data you provided.
           A full valuation would incorporate 3 years of financials and verified tax returns.
         </p>
+
+        {/* Answer summary */}
+        <AnswerSummary answers={answers} />
 
         {/* Valuation range */}
         <ResultsCard
