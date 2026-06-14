@@ -8,6 +8,7 @@ import ScoreCard from '@/components/ScoreCard'
 import ImprovementTips from '@/components/ImprovementTips'
 import ImprovementRoadmap from '@/components/ImprovementRoadmap'
 import Disclaimer from '@/components/Disclaimer'
+import SoloBizPathFork from '@/components/SoloBizPathFork'
 import { BUSINESS_TYPES } from '@/lib/businessTypes'
 import { calculateValuation } from '@/lib/valuation'
 import { calculateScores } from '@/lib/scoring'
@@ -217,11 +218,15 @@ export default function ResultsPage() {
         {/* Scorecard */}
         <ScoreCard scores={scores} />
 
-        {/* Improvement tips */}
-        <ImprovementTips tips={tips} />
-
-        {/* Action roadmap */}
-        {roadmap && <ImprovementRoadmap roadmap={roadmap} />}
+        {/* Solo path fork replaces standard tips/roadmap for solopreneur */}
+        {answers.businessType === 'solopreneur' ? (
+          <SoloBizPathFork />
+        ) : (
+          <>
+            <ImprovementTips tips={tips} />
+            {roadmap && <ImprovementRoadmap roadmap={roadmap} />}
+          </>
+        )}
 
         {/* CTA */}
         <div className="bg-primary rounded-xl p-6 mb-8 text-center print:hidden">
