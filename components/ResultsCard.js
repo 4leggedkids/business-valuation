@@ -60,7 +60,7 @@ export default function ResultsCard({ valuationResult, businessTypeData, busines
               <p className="font-heading font-bold text-xl text-secondary">{fmt.format(valuationLow)}</p>
             </div>
             <div className="bg-primary rounded-xl p-4 text-center shadow-md scale-105">
-              <p className="text-xs text-black/60 uppercase tracking-wide mb-1">Likely</p>
+              <p className="text-xs text-black/60 uppercase tracking-wide mb-1">Possible</p>
               <p className="font-heading font-bold text-2xl text-secondary">{fmt.format(valuationMid)}</p>
             </div>
             <div className="bg-brand-gray rounded-xl p-4 text-center">
@@ -69,10 +69,19 @@ export default function ResultsCard({ valuationResult, businessTypeData, busines
             </div>
           </div>
 
-          <p className="text-xs text-gray-400 text-center mb-6">
+          <p className="text-xs text-gray-400 text-center mb-4">
             Using a {multipleRange.low}x – {multipleRange.mid}x – {multipleRange.high}x {metricUsed} multiple
             {businessTypeData && ` (${businessTypeData.label})`}
           </p>
+
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <p className="text-xs font-heading font-bold text-amber-700 uppercase tracking-wide mb-1">
+              A Note on These Ranges
+            </p>
+            <p className="text-sm text-amber-900 leading-relaxed">
+              These ranges reflect what a well-structured business in this category can achieve under favorable conditions. Real-world multiples can be materially lower depending on how the business operates. Key factors that compress multiples: the owner is the primary service provider and clients are loyal to them personally rather than the brand; staff are independent contractors rather than W-2 employees; financial records mix personal and business expenses; or there are no documented systems a buyer could operate without you. The buyer context below explains what each price point actually requires.
+            </p>
+          </div>
         </>
       )}
 
@@ -99,7 +108,7 @@ export default function ResultsCard({ valuationResult, businessTypeData, busines
           <div className="space-y-3">
             {[
               { key: 'low', label: 'Low', value: valuationLow },
-              { key: 'likely', label: 'Likely', value: valuationMid },
+              { key: 'likely', label: 'Possible', value: valuationMid },
               { key: 'high', label: 'High', value: valuationHigh },
             ].map(({ key, label, value }) =>
               businessTypeData.buyerNotes[key] ? (
