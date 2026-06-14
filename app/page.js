@@ -36,12 +36,12 @@ export default function HomePage() {
 
       {/* Nav */}
       <nav className="border-b border-gray-100 px-4 py-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto flex justify-center">
           <Image
             src="/brand/PBU logo revised (1).png"
             alt="PetBiz University"
-            width={140}
-            height={52}
+            width={300}
+            height={112}
             className="object-contain"
           />
         </div>
