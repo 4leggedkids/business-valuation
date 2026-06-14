@@ -21,43 +21,43 @@ import { resolveMetric } from '@/lib/businessTypes'
 const DEMO_SCENARIOS = {
   'boarding-daycare': {
     businessType: 'boarding-daycare',
-    yearsInBusiness: 6,
-    fullTimeEmployees: 3,
-    partTimeEmployees: 2,
+    yearsInBusiness: 9,
+    fullTimeEmployees: 8,
+    partTimeEmployees: 4,
     contractors: 0,
     hasPhysicalLocation: true,
     facilityType: 'revenue-generating',
-    annualRevenue: 450000,
-    revenueTrend: 'growing-fast',
-    recurringRevenuePercent: 65,
+    annualRevenue: 900000,
+    revenueTrend: 'growing-slightly',
+    recurringRevenuePercent: 70,
     hasMembershipsOrContracts: true,
-    directLaborCosts: 120000,
-    directSupplies: 15000,
-    otherDirectCosts: 5000,
-    ownerPay: 60000,
-    rentFacilityCosts: 24000,
-    businessInsurance: 6000,
-    softwareTools: 3600,
-    marketingAdvertising: 9000,
-    otherOperatingExpenses: 8000,
-    addBackVehicle: 4800,
-    addBackPhoneInternet: 1800,
-    addBackHealthInsurance: 7200,
-    addBackTravelEntertainment: 2400,
+    directLaborCosts: 315000,
+    directSupplies: 27000,
+    otherDirectCosts: 9000,
+    ownerPay: 72000,
+    rentFacilityCosts: 60000,
+    businessInsurance: 18000,
+    softwareTools: 7200,
+    marketingAdvertising: 18000,
+    otherOperatingExpenses: 24000,
+    addBackVehicle: 0,
+    addBackPhoneInternet: 2400,
+    addBackHealthInsurance: 9600,
+    addBackTravelEntertainment: 3600,
     addBackOtherPersonal: 0,
-    addBackNonRecurring: 5000,
-    hasDocumentedSOPs: 'partially',
-    onlineRating: 4.7,
-    reviewCount: 83,
+    addBackNonRecurring: 12000,
+    hasDocumentedSOPs: 'fully',
+    onlineRating: 4.8,
+    reviewCount: 124,
     ownerRole: 'executive',
-    firstName: 'Sarah',
-    lastName: 'Thompson',
-    email: 'sarah@happytailsboarding.com',
-    phone: '5125551234',
-    businessName: 'Happy Tails Boarding & Daycare',
+    firstName: 'Karen',
+    lastName: 'Holloway',
+    email: 'karen@summitpetresort.com',
+    phone: '5125550612',
+    businessName: 'Summit Pet Resort',
     city: 'Austin',
     state: 'TX',
-    zip: '78701',
+    zip: '78741',
   },
   'staffed-in-home': {
     businessType: 'staffed-in-home',
@@ -176,6 +176,46 @@ const DEMO_SCENARIOS = {
     city: 'Austin',
     state: 'TX',
     zip: '78731',
+  },
+  combination: {
+    businessType: 'combination',
+    yearsInBusiness: 9,
+    fullTimeEmployees: 6,
+    partTimeEmployees: 3,
+    contractors: 0,
+    hasPhysicalLocation: true,
+    facilityType: 'revenue-generating',
+    annualRevenue: 620000,
+    revenueTrend: 'growing-slightly',
+    recurringRevenuePercent: 50,
+    hasMembershipsOrContracts: true,
+    directLaborCosts: 210000,
+    directSupplies: 24000,
+    otherDirectCosts: 8000,
+    ownerPay: 65000,
+    rentFacilityCosts: 36000,
+    businessInsurance: 9600,
+    softwareTools: 4800,
+    marketingAdvertising: 12000,
+    otherOperatingExpenses: 14600,
+    addBackVehicle: 0,
+    addBackPhoneInternet: 1800,
+    addBackHealthInsurance: 9600,
+    addBackTravelEntertainment: 2400,
+    addBackOtherPersonal: 0,
+    addBackNonRecurring: 7200,
+    hasDocumentedSOPs: 'partially',
+    onlineRating: 4.6,
+    reviewCount: 72,
+    ownerRole: 'manager',
+    firstName: 'Melissa',
+    lastName: 'Torres',
+    email: 'melissa@allpawspetco.com',
+    phone: '5125550748',
+    businessName: 'All Paws Pet Co.',
+    city: 'Austin',
+    state: 'TX',
+    zip: '78756',
   },
   solopreneur: {
     businessType: 'solopreneur',
@@ -348,18 +388,18 @@ export default function ResultsPage() {
 
         {/* CTA */}
         <div className="bg-primary rounded-xl p-6 mb-8 text-center print:hidden">
-          <p className="font-accent text-3xl text-secondary mb-2">Ready to maximize your exit?</p>
+          <p className="font-accent text-3xl text-secondary mb-2">You've seen the numbers. Now let's move them.</p>
           <p className="text-sm text-black/70 mb-4">
-            Book a free strategy session with Janie to build a plan that improves your multiple
-            before you go to market.
+            PetBiz Connect is a community built for pet business owners serious about growing a
+            business worth owning — and worth selling. Join the waitlist and be first in when we launch.
           </p>
           <a
-            href={process.env.NEXT_PUBLIC_BOOKING_URL}
+            href="https://www.petbizuniversity.com/home"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block bg-secondary text-white font-heading font-bold py-3 px-8 rounded-lg hover:bg-gray-800 transition-colors"
           >
-            Book Your Free Strategy Call
+            Learn More About PetBiz Connect
           </a>
         </div>
 
