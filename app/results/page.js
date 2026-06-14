@@ -15,50 +15,92 @@ import { getImprovementTips } from '@/lib/improvementTips'
 import { generateRoadmap } from '@/lib/roadmap'
 import { resolveMetric } from '@/lib/businessTypes'
 
-// Demo answers used when ?demo=true is in the URL
-const DEMO_ANSWERS = {
-  businessType: 'boarding-daycare',
-  yearsInBusiness: 6,
-  fullTimeEmployees: 3,
-  partTimeEmployees: 2,
-  contractors: 0,
-  hasPhysicalLocation: true,
-  facilityType: 'revenue-generating',
-  annualRevenue: 450000,
-  revenueTrend: 'growing-fast',
-  recurringRevenuePercent: 65,
-  hasMembershipsOrContracts: true,
-  directLaborCosts: 120000,
-  directSupplies: 15000,
-  otherDirectCosts: 5000,
-  ownerPay: 60000,
-  rentFacilityCosts: 24000,
-  businessInsurance: 6000,
-  softwareTools: 3600,
-  marketingAdvertising: 9000,
-  otherOperatingExpenses: 8000,
-  addBackVehicle: 4800,
-  addBackPhoneInternet: 1800,
-  addBackHealthInsurance: 7200,
-  addBackTravelEntertainment: 2400,
-  addBackOtherPersonal: 0,
-  addBackNonRecurring: 5000,
-  hasDocumentedSOPs: 'partially',
-  onlineRating: 4.7,
-  reviewCount: 83,
-  ownerRole: 'executive',
-  firstName: 'Sarah',
-  lastName: 'Thompson',
-  email: 'sarah@happytailsboarding.com',
-  phone: '5125551234',
-  businessName: 'Happy Tails Boarding & Daycare',
-  city: 'Austin',
-  state: 'TX',
-  zip: '78701',
+// Demo scenarios — load with ?demo=boarding-daycare, ?demo=solopreneur, etc.
+// ?demo=true defaults to boarding-daycare for backward compatibility.
+const DEMO_SCENARIOS = {
+  'boarding-daycare': {
+    businessType: 'boarding-daycare',
+    yearsInBusiness: 6,
+    fullTimeEmployees: 3,
+    partTimeEmployees: 2,
+    contractors: 0,
+    hasPhysicalLocation: true,
+    facilityType: 'revenue-generating',
+    annualRevenue: 450000,
+    revenueTrend: 'growing-fast',
+    recurringRevenuePercent: 65,
+    hasMembershipsOrContracts: true,
+    directLaborCosts: 120000,
+    directSupplies: 15000,
+    otherDirectCosts: 5000,
+    ownerPay: 60000,
+    rentFacilityCosts: 24000,
+    businessInsurance: 6000,
+    softwareTools: 3600,
+    marketingAdvertising: 9000,
+    otherOperatingExpenses: 8000,
+    addBackVehicle: 4800,
+    addBackPhoneInternet: 1800,
+    addBackHealthInsurance: 7200,
+    addBackTravelEntertainment: 2400,
+    addBackOtherPersonal: 0,
+    addBackNonRecurring: 5000,
+    hasDocumentedSOPs: 'partially',
+    onlineRating: 4.7,
+    reviewCount: 83,
+    ownerRole: 'executive',
+    firstName: 'Sarah',
+    lastName: 'Thompson',
+    email: 'sarah@happytailsboarding.com',
+    phone: '5125551234',
+    businessName: 'Happy Tails Boarding & Daycare',
+    city: 'Austin',
+    state: 'TX',
+    zip: '78701',
+  },
+  solopreneur: {
+    businessType: 'solopreneur',
+    yearsInBusiness: 5,
+    fullTimeEmployees: 0,
+    partTimeEmployees: 0,
+    contractors: 0,
+    hasPhysicalLocation: false,
+    annualRevenue: 82000,
+    revenueTrend: 'growing-slightly',
+    recurringRevenuePercent: 75,
+    hasMembershipsOrContracts: false,
+    directLaborCosts: 0,
+    directSupplies: 1800,
+    otherDirectCosts: 1200,
+    ownerPay: 52000,
+    rentFacilityCosts: 0,
+    businessInsurance: 1200,
+    softwareTools: 600,
+    marketingAdvertising: 1500,
+    otherOperatingExpenses: 900,
+    addBackVehicle: 3600,
+    addBackPhoneInternet: 600,
+    addBackHealthInsurance: 0,
+    addBackTravelEntertainment: 0,
+    addBackOtherPersonal: 0,
+    addBackNonRecurring: 0,
+    hasDocumentedSOPs: 'none',
+    onlineRating: 4.9,
+    reviewCount: 41,
+    ownerRole: 'operator',
+    firstName: 'Marcus',
+    lastName: 'Webb',
+    email: 'marcus@pawsandgo.com',
+    phone: '5125559876',
+    businessName: 'Paws & Go Pet Services',
+    city: 'Austin',
+    state: 'TX',
+    zip: '78704',
+  },
 }
 
-function buildDemoData() {
-  const answers = DEMO_ANSWERS
+function buildDemoData(scenario) {
+  const answers = DEMO_SCENARIOS[scenario] ?? DEMO_SCENARIOS['boarding-daycare']
   const businessTypeData = BUSINESS_TYPES[answers.businessType]
   const resolvedMetric = resolveMetric(businessTypeData, answers)
   const valuationResult = calculateValuation(answers, businessTypeData, resolvedMetric)
@@ -79,9 +121,10 @@ export default function ResultsPage() {
   const [data, setData] = useState(null)
 
   useEffect(() => {
-    const isDemo = new URLSearchParams(window.location.search).get('demo') === 'true'
-    if (isDemo) {
-      setData(buildDemoData())
+    const demoParam = new URLSearchParams(window.location.search).get('demo')
+    if (demoParam) {
+      const scenario = demoParam === 'true' ? 'boarding-daycare' : demoParam
+      setData(buildDemoData(scenario))
       return
     }
     const raw = sessionStorage.getItem('petbiz_results')
