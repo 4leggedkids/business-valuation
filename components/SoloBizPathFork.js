@@ -6,7 +6,7 @@ const PATHS = {
   solo: {
     key: 'solo',
     label: 'Sell as a Solo Business',
-    tagline: 'Maximize the value of what you've built and transition your client list to a new owner who will carry it forward.',
+    tagline: 'Maximize the value of what you\'ve built and transition your client list to a new owner who will carry it forward.',
     outcomeLabel: 'What this exit looks like',
     outcome: 'A flat fee or earnout paid by a buyer who takes over your client relationships with your help. Deal size is typically 3–6 months of net revenue. No SBA loan required — the deal is seller-financed or structured as a revenue share.',
     tips: [
